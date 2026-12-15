@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:layout_gravity="center"
+    android:orientation="vertical">
+
+    <TabHost
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="0dp"
+        android:theme="@style/TabWidgetTheme"
+        android:id="@+id/TH1">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <TabWidget
+                android:id="@android:id/tabs"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:background="@drawable/bookcaseboard"/>
+            <FrameLayout
+                android:id="@android:id/tabcontent"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bookcase">
+
+                <!-- 書的大小與位置由 MainActivity.arrangeBookshelf() 依畫面寬高計算，讓書站在背景的木板上；
+                     這裡的 180dp 只是計算前的預設值(手機、平板都會被覆寫) -->
+                <FrameLayout
+                    android:id="@+id/tab1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <!-- 給使用者的一行提示(在使用者按鈕下方)：還沒做聽力測試時提醒先測，連不上伺服器時說明影響；其他時候隱藏 -->
+                    <TextView
+                        android:id="@+id/TTT1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top"
+                        android:layout_marginLeft="12dp"
+                        android:layout_marginRight="12dp"
+                        android:layout_marginTop="56dp"
+                        android:background="@drawable/warning_bar"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:textColor="#8A4B00"
+                        android:textSize="16dp"
+                        android:visibility="gone" />
+                    <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="同意書"
+                        android:textColor="@color/black"
+                        android:backgroundTint="#BB5E00"
+                        android:visibility="gone"
+                        android:id="@+id/btn_agreement"/>
+
+                    <FrameLayout
+                        android:id="@+id/book_hearing"
+                        android:layout_width="180dp"
+                        android:layout_height="180dp">
+                        <ImageButton
+                            android:id="@+id/IB22"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bookyellow"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="聽力\n測試"
+                            android:textColor="@color/black"
+                            android:textSize="30dp"/>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/book_words"
+                        android:layout_width="180dp"
+                        android:layout_height="180dp">
+                        <ImageButton
+                            android:id="@+id/IB11"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bookblue"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="單詞\n練習"
+                            android:textColor="@color/black"
+                            android:textSize="30dp"/>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/book_tuner"
+                        android:layout_width="180dp"
+                        android:layout_height="180dp">
+                        <ImageButton
+                            android:id="@+id/btn_pronunciation_tuner"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/bookyellow"
+                            android:scaleType="fitXY"
+                            android:background="@null"
+                            android:contentDescription="錯題練習"/>
+                        <!-- 單詞練習念錯的字收在這裡、點字再單獨練；書名跟其他書一樣四個字 -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="錯題\n練習"
+                            android:textColor="@color/black"
+                            android:textSize="30dp"/>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/book_speech"
+                        android:layout_width="180dp"
+                        android:layout_height="180dp">
+                        <ImageButton
+                            android:id="@+id/btn_speech_rate"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/bookyellow"
+                            android:scaleType="fitXY"
+                            android:background="@null"
+                            android:contentDescription="念讀流暢"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="念讀\n流暢"
+                            android:textColor="@color/black"
+                            android:textSize="30dp"/>
+                    </FrameLayout>
+
+                    <!-- 最下層木板上的一排：功能介紹、分享練習報告；整排的位置由程式放 -->
+                    <LinearLayout
+                        android:id="@+id/introRow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <Button
+                            android:id="@+id/btn_feature_intro"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="功能介紹"
+                            android:backgroundTint="#BB5E00"
+                            android:textColor="@color/black"/>
+                        <Button
+                            android:id="@+id/btn_share_report"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="12dp"
+                            android:text="📤 分享報告"
+                            android:textAllCaps="false"
+                            android:backgroundTint="#BB5E00"
+                            android:textColor="@color/black"/>
+                    </LinearLayout>
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/tab2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <FrameLayout
+                        android:id="@+id/book_guide"
+                        android:layout_width="180dp"
+                        android:layout_height="180dp">
+                        <ImageButton
+                            android:id="@+id/IB12"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bookgreen"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="發音\n指導"
+                            android:textColor="@color/black"
+                            android:textSize="30dp"/>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/book_tone"
+                        android:layout_width="180dp"
+                        android:layout_height="180dp">
+                        <ImageButton
+                            android:id="@+id/IB21"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bookred"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:textColor="@color/black"
+                            android:text="聲調&#xE01E1;\n練習"
+                            android:textSize="30dp"/>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/book_aspiration"
+                        android:layout_width="180dp"
+                        android:layout_height="180dp">
+                        <ImageButton
+                            android:id="@+id/btn_aspiration"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/bookyellow"
+                            android:scaleType="fitXY"
+                            android:background="@null"
+                            android:contentDescription="送氣練習"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="送氣\n練習"
+                            android:textColor="@color/black"
+                            android:textSize="30dp"/>
+                    </FrameLayout>
+
+                    <!-- 開發用的 Reset 按鈕(清除同意書紀錄)：使用者用不到，隱藏 -->
+                    <Button
+                        android:id="@+id/ResetBt"
+                        android:visibility="gone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|right"
+                        android:layout_margin="12dp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:stateListAnimator="@null"
+                        android:text="Reset"
+                        android:textSize="11sp"
+                        android:textColor="#AAAAAA"
+                        android:backgroundTint="#333333"/>
+
+                </FrameLayout>
+
+                <!-- 目前使用者：兩個分頁都看得到(不屬於任何一個分頁)，點一下切換/新增/管理 -->
+                <Button
+                    android:id="@+id/btn_user"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|right"
+                    android:layout_margin="6dp"
+                    android:minHeight="0dp"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:stateListAnimator="@null"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:textColor="@color/black"
+                    android:backgroundTint="#F3D9A4"/>
+
+                <!-- 字體大小：左上角(使用者按鈕的對面)，兩個分頁都看得到 -->
+                <Button
+                    android:id="@+id/btn_font_size"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|left"
+                    android:layout_margin="6dp"
+                    android:minHeight="0dp"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:stateListAnimator="@null"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:textColor="@color/black"
+                    android:backgroundTint="#F3D9A4"/>
+
+            </FrameLayout>
+        </LinearLayout>
+    </TabHost>
+
+</androidx.appcompat.widget.LinearLayoutCompat>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="念讀流暢"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="先聽標準發音，\n再用一樣的速度念一次"
+            android:gravity="center"
+            android:textSize="15sp"
+            android:textColor="@color/black" />
+
+        <TextView
+            android:id="@+id/tvSpeechWord"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:maxWidth="360dp"
+            android:gravity="center"
+            android:textSize="52sp"
+            android:textColor="@color/black" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btnSpeechPlayRef"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                android:text="▶ 聽標準發音" />
+
+            <Button
+                android:id="@+id/btnSpeechNext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                android:text="換一個詞" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnSpeechRecord"
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:layout_marginTop="12dp"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/microphone"
+            android:contentDescription="錄音按鈕" />
+
+        <!-- 結果分層：大字結論 → 一行秒數 → 時間長條 → 個人目標進度 → 可展開的詳細數字 -->
+        <TextView
+            android:id="@+id/tvSpeechVerdict"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:maxWidth="340dp"
+            android:gravity="center"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvSpeechSummary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#3E4A45"
+            android:textSize="17sp"
+            android:visibility="gone" />
+
+        <com.eb210.rfinal.TimingCompareView
+            android:id="@+id/timingCompareView"
+            android:layout_width="match_parent"
+            android:layout_height="110dp"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvSpeechStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:maxWidth="320dp"
+            android:gravity="center"
+            android:text="按下麥克風開始錄音"
+            android:textSize="16sp"
+            android:textColor="#6B5A55"
+            android:lineSpacingExtra="4dp" />
+
+        <TextView
+            android:id="@+id/tvSpeechGoal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:maxWidth="340dp"
+            android:background="@drawable/card_white"
+            android:gravity="center"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:textSize="14sp"
+            android:textColor="#3E4A45" />
+
+        <!-- 詳細數字(每秒幾個字、停頓)：預設收起來，想看再點開 -->
+        <TextView
+            android:id="@+id/tvSpeechDetailsToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:padding="6dp"
+            android:text="▸ 詳細數字"
+            android:textColor="#7A8580"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvSpeechDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxWidth="320dp"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:textColor="#7A8580"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btnSpeechResetGoal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                android:text="重新測量起點" />
+
+            <Button
+                android:id="@+id/btnBackFromSpeech"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                android:text="返回" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

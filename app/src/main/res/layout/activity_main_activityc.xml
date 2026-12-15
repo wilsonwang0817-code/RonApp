@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 聲調分析：依序念 ㄅㄚ 的四個聲調(八、拔、把、爸)，再看聲調圖。
+     由上而下照操作順序排：要念哪個字 → 錄音/停止 → 看結果；圖片載入後才顯示 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F5F0"
+    android:fillViewport="true">
+<!-- 原本的筆記紙背景(score_bg)橫線會穿過文字與注音，看不清楚；改成跟結果頁一樣的淺底＋白卡片 -->
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="聲調&#xE01E1;練習"
+        android:textColor="@color/ink_brown"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/card_white"
+        android:elevation="2dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="依序念四個聲調&#xE01E1;\n每個字：按「錄音」\n→ 念 → 按「停止」"
+        android:textColor="#6B5A55"
+        android:textSize="17sp" />
+
+    <!-- 目前要念的字(由 MainActivityc 更新) -->
+    <TextView
+        android:id="@+id/txt_result2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text=""
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#3E2723"
+        android:gravity="center"/>
+
+    <!-- 錄音控制區 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="0dp">
+
+        <Button
+            android:id="@+id/btn_record"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="錄音"
+            android:textSize="18sp"
+            android:layout_margin="8dp"
+            android:padding="8dp"/>
+
+        <Button
+            android:id="@+id/btn_stop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="停止"
+            android:textSize="18sp"
+            android:layout_margin="8dp"
+            android:padding="8dp"/>
+    </LinearLayout>
+    </LinearLayout>
+
+    <!-- 原本的「發音清晰度：N/A」從來沒有被更新過，保留 id 但不顯示 -->
+    <TextView
+        android:id="@+id/txt_result"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"/>
+
+    <!-- 四個都錄完後才能按 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="看我的聲調&#xE01E1;圖"
+            android:layout_margin="8dp"
+            android:padding="8dp"/>
+
+        <Button
+            android:id="@+id/btn_compare"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="跟上次比較"
+            android:layout_margin="8dp"
+            android:padding="8dp"/>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/img_pitch_contour"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        android:layout_marginBottom="16dp"/>
+
+    <ImageView
+        android:id="@+id/img_pitch_contour2"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:scaleType="fitCenter"
+        android:visibility="gone"/>
+</LinearLayout>
+</ScrollView>

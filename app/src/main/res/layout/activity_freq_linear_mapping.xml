@@ -1,0 +1,908 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".FreqLinearMapping"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="@drawable/bookcase">
+
+    <!-- 測試前的環境檢測：量環境噪音、判斷有沒有戴耳機，通過(或使用者選擇繼續)後才顯示測試畫面。
+         淺色底＋白色卡片，跟結果頁同一套配色 -->
+    <LinearLayout
+        android:id="@+id/envCheckContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F7F5F0"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="環境檢測"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink_brown"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="請戴上耳機，在安靜的地方測試\n先花幾秒確認周圍夠不夠安靜"
+            android:gravity="center"
+            android:textSize="17sp"
+            android:textColor="#6B5A55"
+            android:layout_marginBottom="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_white"
+            android:elevation="2dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <com.eb210.rfinal.TunerGaugeView
+                android:id="@+id/envGauge"
+                android:layout_width="220dp"
+                android:layout_height="125dp" />
+
+            <TextView
+                android:id="@+id/tvEnvLevel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text=""
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#3E4A45" />
+
+            <!-- 給治療師/開發者看的細節(dBFS、時間軸、各頻段)：預設收起來 -->
+            <TextView
+                android:id="@+id/tvEnvDetailsToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:padding="6dp"
+                android:text="▸ 詳細數據"
+                android:textColor="#7A8580"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/envDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvEnvNumbers"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textSize="13sp"
+                    android:textColor="#6B5A55" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="噪音變化（空心框＝已排除的時段）"
+                    android:textSize="14sp"
+                    android:textColor="#6B5A55" />
+
+                <com.eb210.rfinal.NoiseTimelineView
+                    android:id="@+id/envTimelineView"
+                    android:layout_width="300dp"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="各頻段噪音"
+                    android:textSize="15sp"
+                    android:textColor="#6B5A55" />
+
+                <com.eb210.rfinal.NoiseBandView
+                    android:id="@+id/envBandView"
+                    android:layout_width="300dp"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvEnvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxWidth="320dp"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="偵測中，請保持安靜..."
+            android:textSize="19sp"
+            android:textColor="@color/ink_brown" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btnEnvRecheck"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="8dp"
+                android:enabled="false"
+                android:text="重新偵測"
+                android:textSize="20sp" />
+
+            <Button
+                android:id="@+id/btnEnvStart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="8dp"
+                android:enabled="false"
+                android:text="開始測試"
+                android:textSize="20sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/testControlsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+<!--    <TextView-->
+<!--        android:id="@+id/TV0"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="Audio Play"-->
+<!--        android:textSize="35sp"/>-->
+
+<!--    <pl.droidsonroids.gif.GifImageButton-->
+<!--        android:id="@+id/gifImageButton"-->
+<!--        android:layout_width="130dp"-->
+<!--        android:layout_height="130dp"/>-->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:gravity="center">
+        <TextView
+            android:id="@+id/TV_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="聽力測試"
+            android:textSize="40sp"
+            android:textColor="@color/white"/>
+
+    </LinearLayout>
+
+
+
+    <!-- 頻率選擇黑板：六個頻率按鈕排成兩列、平均分配寬度；底部留給黑板的粉筆槽 -->
+    <LinearLayout
+        android:layout_width="400dp"
+        android:layout_height="170dp"
+        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="22dp"
+        android:background="@drawable/blackboardnewnew">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/hz60"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="60Hz"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/hz125"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="125Hz"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/hz250"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:text="250Hz"
+                android:textSize="18sp"
+                android:textColor="@color/black" />
+
+            <Button
+                android:id="@+id/hz500"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:text="500Hz"
+                android:textSize="18sp"
+                android:textColor="@color/black" />
+
+            <Button
+                android:id="@+id/hz1k"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:text="1KHz"
+                android:textSize="18sp"
+                android:textColor="@color/black" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/hz2k"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:text="2KHz"
+                android:textSize="18sp"
+                android:textColor="@color/black" />
+
+            <Button
+                android:id="@+id/hz4k"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:text="4KHz"
+                android:textSize="18sp"
+                android:textColor="@color/black" />
+
+            <Button
+                android:id="@+id/hz8k"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:text="8KHz"
+                android:textSize="18sp"
+                android:textColor="@color/black" />
+        </LinearLayout>
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:gravity="center"
+        android:orientation="vertical">
+        <Button
+            android:id="@+id/btnMeasureMode"
+            android:layout_width="wrap_content"
+            android:layout_height="45dp"
+            android:visibility="gone"
+            android:text="量測方式：滑桿"
+            android:textColor="@color/black"
+            android:textSize="18sp" />
+        <TextView
+            android:id="@+id/tvSliderSegment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text=""
+            android:textColor="@color/white"
+            android:textSize="20sp"/>
+    </LinearLayout>
+
+
+
+
+
+    <LinearLayout
+        android:layout_width="400dp"
+        android:layout_height="170dp"
+        android:orientation="vertical"
+        android:background="@drawable/blackboardnewnew">
+<!--        <LinearLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="50dp">-->
+<!---->
+<!--            <TextView-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="50dp"-->
+<!--                android:gravity="center"-->
+<!--                android:textSize="35sp"-->
+<!--                android:text="抓取頻段上限值"-->
+<!--                android:textColor="@color/white"/>-->
+<!--        </LinearLayout>-->
+<!--        <SeekBar-->
+<!--            android:id="@+id/seekBar2"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="25dp"-->
+<!--            android:background="@color/white"-->
+<!--            android:max="5000"-->
+<!--            android:progress="100"-->
+<!--            android:thumb="@drawable/thumb"-->
+<!--            android:progressDrawable="@drawable/seekbar_background" />-->
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp">
+            <!-- 滑桿量測模式：左小聲、右大聲，只放圖示不顯示 dB 數字 -->
+            <LinearLayout
+                android:id="@+id/sliderRow"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:visibility="invisible">
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_volume_low" />
+                <SeekBar
+                    android:id="@+id/levelSeekBar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:max="30"
+                    android:progress="0" />
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_volume_high" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/hzTV"
+                android:layout_width="350dp"
+                android:layout_height="50dp"
+                android:gravity="left"
+                android:textSize="28sp"
+                android:text="目前頻率值："
+                android:textColor="@color/white"/>
+
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:gravity="right"
+            android:orientation="horizontal">
+
+            <!--            <TextView-->
+            <!--                android:id="@+id/setUpBtn"-->
+            <!--                android:layout_width="160dp"-->
+            <!--                android:layout_height="30dp"-->
+            <!--                android:gravity="center"-->
+            <!--                android:text="Hz"-->
+            <!--                android:textSize="25sp"-->
+            <!--                android:textColor="@color/white"/>-->
+            <LinearLayout
+                android:id="@+id/sliderButtons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSliderStart"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_margin="3dp"
+                    android:layout_weight="1"
+                    android:text="開始"
+                    android:textColor="@color/black"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnSliderHeard"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_margin="3dp"
+                    android:layout_weight="1"
+                    android:text="聽到了"
+                    android:textColor="@color/black"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnSliderNotHeard"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_margin="3dp"
+                    android:layout_weight="1"
+                    android:text="聽不到"
+                    android:textColor="@color/black"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/autoButtons"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <Button
+                    android:id="@+id/check_db"
+                    android:layout_width="180dp"
+                    android:layout_height="45dp"
+                    android:layout_margin="5dp"
+                    android:text="聽到了"
+                    android:textColor="@color/black"
+                    android:textSize="24sp" />
+
+                <Button
+                    android:id="@+id/dbBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="45dp"
+                    android:layout_margin="5dp"
+                    android:text="開始測試"
+                    android:textColor="@color/black"
+                    android:textSize="24sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_weight="1"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btnFinish"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="完成"
+            android:textColor="#000000"
+            android:textSize="25sp" />
+    </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 結果頁：淺米色底 + 四張白色卡片(聽力曲線／補償方式／微調與試聽／計算明細)，
+         環境檢測與測試畫面維持木紋背景 -->
+    <LinearLayout
+        android:id="@+id/resultsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F7F5F0"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvResultsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="測試結果"
+            android:textSize="28sp"
+            android:textColor="@color/ink_brown"
+            android:layout_marginBottom="10dp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- ① 聽力曲線 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginRight="2dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/card_white"
+                    android:elevation="2dp"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="聽力曲線"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/ink_brown" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="耳機已校正時是「比正常聽力差幾 dB」；越低代表聽力越差"
+                        android:textSize="13sp"
+                        android:textColor="#6B5A55" />
+
+                    <com.eb210.rfinal.AudiogramView
+                        android:id="@+id/audiogramView"
+                        android:layout_width="match_parent"
+                        android:layout_height="230dp"
+                        android:layout_marginTop="6dp" />
+
+                    <!-- 需要注意的狀況(耳機未校正、示範數據)：原本混在明細裡，明細收起來後改放這裡 -->
+                    <TextView
+                        android:id="@+id/tvResultsNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/warning_bar"
+                        android:padding="8dp"
+                        android:textSize="14sp"
+                        android:textColor="#8A4B00"
+                        android:visibility="gone" />
+
+                    <!-- 低頻被環境噪音蓋過時：只重測那幾個頻率，合併回這份結果 -->
+                    <Button
+                        android:id="@+id/btnLowRetest"
+                        android:textAllCaps="false"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textSize="17sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- ② 補償方式 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginRight="2dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/card_white"
+                    android:elevation="2dp"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="補償方式"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/ink_brown" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="單詞練習播放示範發音時，各頻率會放大的音量"
+                        android:textSize="13sp"
+                        android:textColor="#6B5A55" />
+                    <!-- 補償公式切換：使用中的那顆會變成不能按 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+                        <Button
+                            android:id="@+id/btnFormulaCurrent"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="現行"
+                            android:textSize="16sp" />
+                        <Button
+                            android:id="@+id/btnFormulaHalf"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="半增益"
+                            android:textSize="16sp" />
+                        <Button
+                            android:id="@+id/btnFormulaNal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="NAL-R"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+                    <!-- WDRC 開關：開啟時大聲的片段少補、小聲的片段補足；增益圖畫的是最大增益(小聲時) -->
+                    <Button
+                        android:id="@+id/btnWdrc"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_margin="2dp"
+                        android:text="動態壓縮（WDRC）：關"
+                        android:textSize="16sp" />
+
+                    <com.eb210.rfinal.GainChartView
+                        android:id="@+id/gainChartView"
+                        android:layout_width="match_parent"
+                        android:layout_height="190dp"
+                        android:layout_marginTop="6dp" />
+                    <Button
+                        android:id="@+id/btnDemoLoss"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="4dp"
+                        android:text="示範：模擬聽損"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- ③ 微調與試聽：低／中／高頻各一根滑桿，只能在公式建議值 ±6 dB 內調整 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginRight="2dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/card_white"
+                    android:elevation="2dp"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="微調與試聽"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/ink_brown" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="在公式建議值上下 6 dB 內調整，總增益仍不超過 +40 dB"
+                        android:textSize="13sp"
+                        android:textColor="#6B5A55" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="86dp"
+                            android:layout_height="wrap_content"
+                            android:text="低頻\n250–500"
+                            android:textSize="14sp"
+                            android:textColor="#3E4A45" />
+                        <SeekBar
+                            android:id="@+id/adjustLowSeekBar"
+                            android:progressBackgroundTint="#D7CCC8"
+                            android:progressTint="#8D6E63"
+                            android:thumbTint="#5D4037"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:max="12"
+                            android:progress="6" />
+                        <TextView
+                            android:id="@+id/tvAdjustLow"
+                            android:layout_width="60dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="0 dB"
+                            android:textSize="16sp"
+                            android:textColor="#3E4A45" />
+                        <Button
+                            android:id="@+id/btnPreviewLow"
+                            android:layout_width="48dp"
+                            android:layout_height="42dp"
+                            android:layout_marginStart="6dp"
+                            android:padding="0dp"
+                            android:text="▶"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="86dp"
+                            android:layout_height="wrap_content"
+                            android:text="中頻\n1k–2k"
+                            android:textSize="14sp"
+                            android:textColor="#3E4A45" />
+                        <SeekBar
+                            android:id="@+id/adjustMidSeekBar"
+                            android:progressBackgroundTint="#D7CCC8"
+                            android:progressTint="#8D6E63"
+                            android:thumbTint="#5D4037"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:max="12"
+                            android:progress="6" />
+                        <TextView
+                            android:id="@+id/tvAdjustMid"
+                            android:layout_width="60dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="0 dB"
+                            android:textSize="16sp"
+                            android:textColor="#3E4A45" />
+                        <Button
+                            android:id="@+id/btnPreviewMid"
+                            android:layout_width="48dp"
+                            android:layout_height="42dp"
+                            android:layout_marginStart="6dp"
+                            android:padding="0dp"
+                            android:text="▶"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="86dp"
+                            android:layout_height="wrap_content"
+                            android:text="高頻\n4k–8k"
+                            android:textSize="14sp"
+                            android:textColor="#3E4A45" />
+                        <SeekBar
+                            android:id="@+id/adjustHighSeekBar"
+                            android:progressBackgroundTint="#D7CCC8"
+                            android:progressTint="#8D6E63"
+                            android:thumbTint="#5D4037"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:max="12"
+                            android:progress="6" />
+                        <TextView
+                            android:id="@+id/tvAdjustHigh"
+                            android:layout_width="60dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="0 dB"
+                            android:textSize="16sp"
+                            android:textColor="#3E4A45" />
+                        <Button
+                            android:id="@+id/btnPreviewHigh"
+                            android:layout_width="48dp"
+                            android:layout_height="42dp"
+                            android:layout_marginStart="6dp"
+                            android:padding="0dp"
+                            android:text="▶"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+                    <!-- 按 ▶ 後依序播「補償前」「補償後」該頻段的窄頻噪音，這裡顯示正在播哪一段 -->
+                    <TextView
+                        android:id="@+id/tvPreviewStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="按 ▶ 試聽該頻段：先播補償前、再播補償後"
+                        android:textSize="13sp"
+                        android:textColor="#6B5A55" />
+                    <Button
+                        android:id="@+id/btnAdjustReset"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="4dp"
+                        android:text="微調歸零"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- ④ 計算明細：各頻率量到的值、校正值、增益與測試條件；預設收起來 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginRight="2dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="4dp"
+                    android:background="@drawable/card_white"
+                    android:elevation="2dp"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvResultsDetailsToggle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="▸ 計算明細"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/ink_brown" />
+
+                    <TextView
+                        android:id="@+id/tvResultsList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textSize="15sp"
+                        android:textColor="#3E4A45"
+                        android:lineSpacingExtra="4dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 測完聽力的下一步：直接進單詞練習(國語詞語)，聲音已經依結果調整 -->
+        <Button
+            android:id="@+id/btnNextPractice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#8D6E63"
+            android:textColor="@color/white"
+            android:text="下一步：開始單詞練習 ▶"
+            android:textSize="18sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btnRetest"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="6dp"
+                android:text="重新測試"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/btnBackToMain"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="6dp"
+                android:text="回到主畫面"
+                android:textSize="18sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.appcompat.widget.LinearLayoutCompat>

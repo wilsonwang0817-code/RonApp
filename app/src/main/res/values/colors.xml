@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#ffc2fffd</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="deepblue">#6d75eb</color>
+    <color name="buttonyellow">#f6e6a7</color>
+    <!-- 淡黃按鈕、標題列、對話框按鈕上的文字(深咖啡，對淡黃底對比約 11:1) -->
+    <color name="ink_brown">#3E2723</color>
+</resources>

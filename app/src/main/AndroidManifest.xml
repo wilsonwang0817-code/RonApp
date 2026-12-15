@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.eb210.rfinal">
+
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 每天練習提醒：通知、重開機後重新排程 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:allowBackup="true"
+        android:icon="@drawable/dinasour"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/dinasour"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Rfinal">
+        <receiver
+            android:name=".PracticeReminder"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <!-- MainActivity2 should be non-exported -->
+        <activity
+            android:name=".PronunciationTunerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MistakeListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SpeechRateActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AspirationPracticeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity2"
+            android:exported="false" /> <!-- FreqLinearMapping should be non-exported -->
+        <activity
+            android:name=".FreqLinearMapping"
+            android:exported="false" /> <!-- PreTestPage should be non-exported -->
+        <activity
+            android:name=".PreTestPage"
+            android:exported="false" /> <!-- Non-exported activities (no intent-filter) -->
+        <activity
+            android:name=".MainActivitye"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivityd"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivityc"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivityb"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivitya"
+            android:exported="false" /> <!-- MainActivity should be exported as it has intent-filter -->
+        <activity
+            android:name=".MainActivity3"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 分享練習報告(PracticeReport)：把 cache/reports 裡的圖片交給 LINE、Email 等 App -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+
+</manifest>

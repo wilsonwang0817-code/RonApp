@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ㄅㄆㄇ 發音調音器"
+        android:textSize="24sp"
+        android:textColor="@color/black"
+        android:singleLine="true"
+        android:layout_marginBottom="8dp" />
+
+    <!-- 練習目標：可能是固定的預設音節(如「ㄅㄚ」)，也可能是常錯字資料庫挑出來的
+         真實詞彙(如「白海豚」)，長度不固定，所以用 maxWidth 限制寬度讓長文字自動換行，
+         實際字體大小則由 Java 依文字長度動態調整(見 PronunciationTunerActivity)。 -->
+    <TextView
+        android:id="@+id/tvTargetPhoneme"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="280dp"
+        android:gravity="center"
+        android:text="請念：ㄅ"
+        android:textSize="56sp"
+        android:textColor="@color/black"
+        android:lineSpacingExtra="8dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp" />
+
+    <ImageButton
+        android:id="@+id/btnTunerRecord"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        android:background="@android:color/transparent"
+        android:scaleType="fitCenter"
+        android:src="@drawable/microphone"
+        android:contentDescription="錄音按鈕" />
+
+    <!-- 太早開始念：橘色提示條，只在那一次錄音有這個狀況時顯示 -->
+    <TextView
+        android:id="@+id/tvTunerWarning"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/warning_bar"
+        android:gravity="center"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:text="⚠ 太早開始念，請等「現在請念」再念"
+        android:textColor="#8A4B00"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+    <!-- 指針/音準表：錄音評分完成前是空的(GONE)，拿到分數後才顯示並轉動指針 -->
+    <com.eb210.rfinal.TunerGaugeView
+        android:id="@+id/tunerGauge"
+        android:layout_width="260dp"
+        android:layout_height="150dp"
+        android:layout_marginTop="12dp"
+        android:visibility="gone" />
+
+    <!-- 結果分三層：大字結論(顏色跟指針區段一致) → 一行分數 → 小字提示(tvTunerStatus) -->
+    <TextView
+        android:id="@+id/tvTunerVerdict"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvTunerScore"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="#3E4A45"
+        android:textSize="18sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvTunerStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="12dp"
+        android:text="按下麥克風開始錄音"
+        android:textSize="16sp"
+        android:textColor="#6B5A55" />
+
+    <Button
+        android:id="@+id/btnBackFromTuner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="返回" />
+
+</LinearLayout>

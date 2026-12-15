@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivityb"
+    android:gravity="center"
+    android:orientation="vertical">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="40sp"
+        android:id="@+id/bTest"
+        ></TextView>
+    <TextView
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:textSize="200dp"
+        android:textColor="@color/black"
+        android:id="@+id/bTV1"
+        ></TextView>
+    <LinearLayout
+        android:layout_width="150dp"
+        android:layout_height="50dp"/>
+    <!-- 捲舌音提示：不是捲舌音時由程式設成 INVISIBLE(保留位置，版面不跳動) -->
+    <!-- 注音字型會在字旁加注音，固定 80x30dp 會擠成兩行或被切掉，改成依內容撐開 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="96dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="#3E2723"
+        android:background="@drawable/textviewoval"
+        android:textSize="16sp"
+        android:visibility="invisible"
+        android:id="@+id/bTV2"
+        ></TextView>
+    <!-- 這張圖怎麼看(一張或「開始 → 發音時」兩張)，由 MainActivityb 設定 -->
+    <TextView
+        android:id="@+id/bHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="center"
+        android:textColor="#3E2723"
+        android:textSize="17sp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center_horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        >
+        <!-- 三張圖平分寬度（最多 133dp 高），特大字或窄螢幕時不會超出左右邊緣 -->
+        <ImageView
+            android:id="@+id/bIV1"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="133dp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            />
+        <ImageView
+            android:id="@+id/bIV2"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="133dp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            />
+        <ImageView
+            android:id="@+id/bIV3"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="133dp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="bottom">
+        <Button
+            android:id="@+id/bBT1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#000000"
+            android:text="上一個" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
+        <Button
+            android:id="@+id/bBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#000000"
+            android:text="返回" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
+        <Button
+            android:id="@+id/bBT2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#000000"
+            android:text="下一個" />
+    </LinearLayout>
+
+</androidx.appcompat.widget.LinearLayoutCompat>

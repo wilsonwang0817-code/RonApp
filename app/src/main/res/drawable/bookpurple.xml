@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    仿照 bookyellow.png 等書本插圖的結構手繪的向量書本圖示：書封、書背亮邊、
+    米白書頁側邊分開上色，維持跟主畫面四本書一致的立體感，顏色改成紫色系
+    以跟現有的黃/藍/綠/紅區隔。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="180dp"
+    android:viewportWidth="620"
+    android:viewportHeight="660">
+
+    <!-- 書頁側邊（米白色，維持跟其他書本一樣的頁面顏色） -->
+    <path
+        android:pathData="M40,560 L560,585 L545,635 L25,610 Z"
+        android:fillColor="#F7EEDA" />
+    <path
+        android:pathData="M545,80 L595,95 L545,635 L500,615 Z"
+        android:fillColor="#E4D6BC" />
+
+    <!-- 書封主體（紫色） -->
+    <path
+        android:pathData="M95,15 L560,55 L500,615 L40,560 Z"
+        android:fillColor="#9C4DCC" />
+
+    <!-- 書背亮邊（較亮的紫色，模擬書脊反光） -->
+    <path
+        android:pathData="M95,15 L140,18 L85,570 L40,560 Z"
+        android:fillColor="#C08AE8" />
+
+    <!-- 書封右緣陰影（較暗的紫色，模擬書本厚度陰影） -->
+    <path
+        android:pathData="M525,50 L560,55 L500,615 L480,610 Z"
+        android:fillColor="#6E2F9B" />
+
+</vector>

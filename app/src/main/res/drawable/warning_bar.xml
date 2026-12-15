@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 橘色提示條(例如「太早開始念」)：淺橘底、圓角 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FFE7C2" />
+    <corners android:radius="10dp" />
+</shape>
