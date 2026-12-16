@@ -17,9 +17,6 @@ GitHub 上的程式**刻意不含**伺服器位址、憑證和簽章金鑰。以
 | 2 | 交接報告、變更總整理 | ✅ | `changelog/` | — |
 | 3 | 伺服器 IP 與連接埠 | ❌ | `local.properties` 的 `server.host`、`server.port` | 能編譯、能用手機端功能，但評分功能連不上 |
 | 4 | 伺服器憑證 `server_cert.pem`（**公開憑證，不是私鑰**） | ❌ | 專案根目錄 `secrets/server_cert.pem` | 同上，HTTPS 連線會被 Android 拒絕 |
-| 5 | 校內網路或 VPN | — | 手機連校內 Wi-Fi 或 VPN | 連不到伺服器 |
-| 6 | 伺服器帳號（要改後端或重啟時才需要） | ❌ | 向指導老師申請 | 不能改後端程式 |
-| 7 | 正式版簽章金鑰（要發布 release 版才需要） | ❌ | 自己保管，路徑寫在 `local.properties` | debug 版不受影響 |
 
 > 伺服器的私鑰（`key.pem`）只留在伺服器上，**不要**複製到 App 專案、不要傳到聊天軟體或放進 git。App 只需要公開憑證。
 
@@ -103,7 +100,7 @@ openssl s_client -connect 伺服器IP:連接埠 -showcerts </dev/null | openssl 
 
 ### 步驟 5：確認有連上伺服器
 
-1. 手機連校內 Wi-Fi 或 VPN，打開 App。
+1. 打開 App（伺服器可以從外部連線，不需要校內網路或 VPN）。
 2. 主畫面**沒有**跳出「連不上伺服器」就代表連線成功（App 一打開會自動呼叫 `/test_connection`）。
 3. 進「單詞練習」念一個詞，有出現分數就代表評分正常。
 
@@ -174,7 +171,7 @@ release.keyPassword=你的密碼
 |---|---|---|
 | Gradle Sync 失敗：requires Java 17 | Gradle 用到舊 JDK | 步驟 2 的 Gradle JDK 設定 |
 | `SDK location not found` | `local.properties` 沒有 `sdk.dir` | 用 Android Studio 開一次，或手動加 `sdk.dir` |
-| 主畫面跳「連不上伺服器」 | 沒連校內網路、`server.host` 沒設、伺服器沒開 | 依步驟 5 檢查兩個產生檔；用瀏覽器開 `https://IP:埠/test_connection` 看伺服器有沒有回應 |
+| 主畫面跳「連不上伺服器」 | 手機沒網路、`server.host` 沒設、伺服器沒開 | 依步驟 5 檢查兩個產生檔；用瀏覽器開 `https://IP:埠/test_connection` 看伺服器有沒有回應 |
 | Logcat 出現 `SSLHandshakeException`／`Trust anchor not found` | 憑證檔不對或沒放 | 重新取得 `server_cert.pem`，確認路徑和 `server.cert` 一致 |
 | Logcat 出現 `Hostname ... not verified` | 憑證上的 IP 和 `server.host` 不同 | 伺服器重發憑證，或改用憑證上的位址 |
 | 改了 `local.properties` 沒反應 | 舊的產生檔還在 | Build → Clean Project 後再編譯 |
