@@ -15,11 +15,12 @@
 | 念讀流暢 | 比較念讀時間與停頓，依個人起點逐步設定目標 |
 | 其他 | 多使用者、說明卡、三段字體大小、練習報告分享、連續練習天數與每日提醒 |
 
-詳細說明（每個功能的程式位置、方法與參數）：[`changelog/交接報告_2026-12.md`](changelog/交接報告_2026-12.md)
+- **接手／第一次執行請先看：[`changelog/交接指南_從GitHub執行.md`](changelog/交接指南_從GitHub執行.md)**（要拿到哪些東西、`local.properties` 怎麼設、怎麼確認連上伺服器、常見問題）
+- 詳細說明（每個功能的程式位置、方法與參數）：[`changelog/交接報告_2026-12.md`](changelog/交接報告_2026-12.md)
 
 ## 建置
 
-需要 Android Studio、JDK 17（AGP 8.6、Gradle 8.7、compileSdk 34、minSdk 23）。
+需要 Android Studio、JDK 17 以上（AGP 8.6、Gradle 8.7、compileSdk 34、minSdk 23）。完整步驟見[交接指南](changelog/交接指南_從GitHub執行.md)。
 
 ```bash
 ./gradlew assembleDebug          # 編譯 debug APK
@@ -34,7 +35,7 @@
 ```properties
 server.host=<伺服器 IP 或網域>
 server.port=<連接埠>
-server.cert=secrets/server_cert.pem   # 伺服器的自簽憑證（App 會釘選這張憑證）
+server.cert=secrets/server_cert.pem   # 伺服器的公開憑證（App 會釘選這張憑證；不是私鑰）
 ```
 
 沒有設定時 App 仍可編譯與執行，聽力測試、聽力補償、念讀流暢、錯題清單等手機端功能可正常使用，需要伺服器的功能則無法連線。
