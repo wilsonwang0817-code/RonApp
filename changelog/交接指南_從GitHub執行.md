@@ -122,10 +122,9 @@ openssl s_client -connect 伺服器IP:連接埠 -showcerts </dev/null | openssl 
 
 ```
 local.properties
-  ├─ server.host + server.port ──▶ BuildConfig.SERVER_URL ──▶ 7 支 Java 程式組網址
-  │                                                           （MainActivity、MainActivitya、MainActivity2、
-  │                                                             MainActivity3、MainActivityc、PreTestPage、
-  │                                                             TunerScoreClient）
+  ├─ server.host + server.port ──▶ BuildConfig.SERVER_URL ──▶ 5 支 Java 程式組網址（15 處）
+  │                                                           （MainActivity、MainActivitya、MainActivity3、
+  │                                                             MainActivityc、TunerScoreClient）
   ├─ server.cert ──▶ generateServerRes（Gradle task，每次編譯前執行）
   │                   ├─ build/generated/serverRes/raw/server_cert.pem
   │                   └─ build/generated/serverRes/xml/network_security_config.xml
